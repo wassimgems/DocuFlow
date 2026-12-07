@@ -1,14 +1,14 @@
 import bcrypt from "bcryptjs";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
-import { connectDB } from "../config/db";
-import { AuditLog } from "../models/AuditLog";
-import { Notification } from "../models/Notification";
-import { Submission } from "../models/Submission";
-import { Template } from "../models/Template";
-import { User } from "../models/User";
-import { buildFallbackSummaryCards } from "../services/aiClient";
-import { validateResponsesDeterministic } from "../services/validationService";
+import { connectDB } from "../db/connect";
+import { AuditLog } from "../modules/audit/auditLog.model";
+import { Notification } from "../modules/notifications/notification.model";
+import { Submission } from "../modules/submissions/submission.model";
+import { Template } from "../modules/templates/template.model";
+import { User } from "../modules/users/user.model";
+import { buildFallbackSummaryCards } from "../shared/services/aiClient";
+import { validateResponsesDeterministic } from "../shared/services/validationService";
 
 dotenv.config();
 

@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
+import { AppError } from "../shared/errors/AppError";
 
 export const errorHandler = (
   err: unknown,
@@ -11,6 +12,14 @@ export const errorHandler = (
     res.status(400).json({
       error: "Validation failed",
       details: err.errors.map((e) => ({ path: e.path.join("."), message: e.message })),
+    });
+    return;
+  }
+
+  if (err instanceof AppError) {
+    res.status(err.statusCode).json({
+      error: err.message,
+      ...(err.details !== undefined ? { details: err.details } : {}),
     });
     return;
   }

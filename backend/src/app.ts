@@ -1,20 +1,19 @@
 import cors from "cors";
-import dotenv from "dotenv";
 import express from "express";
+import { env } from "./config/env";
 import { errorHandler } from "./middleware/errorHandler";
-import authRoutes from "./routes/authRoutes";
-import dashboardRoutes from "./routes/dashboardRoutes";
-import notificationRoutes from "./routes/notificationRoutes";
-import submissionRoutes from "./routes/submissionRoutes";
-import templateRoutes from "./routes/templateRoutes";
-
-dotenv.config();
+import authRoutes from "./modules/auth/auth.routes";
+import dashboardRoutes from "./modules/dashboard/dashboard.routes";
+import notificationRoutes from "./modules/notifications/notification.routes";
+import submissionRoutes from "./modules/submissions/submission.routes";
+import templateRoutes from "./modules/templates/template.routes";
+import userRoutes from "./modules/users/user.routes";
 
 const app = express();
 
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(",") : "*",
+    origin: env.corsOrigin,
     credentials: true,
   })
 );
@@ -25,6 +24,7 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
 app.use("/api/templates", templateRoutes);
 app.use("/api/submissions", submissionRoutes);
 app.use("/api/notifications", notificationRoutes);

@@ -3,11 +3,11 @@ import mongoose from "mongoose";
 import request from "supertest";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import app from "../app";
-import { AuditLog } from "../models/AuditLog";
-import { Notification } from "../models/Notification";
-import { Submission } from "../models/Submission";
-import { Template } from "../models/Template";
-import { User } from "../models/User";
+import { AuditLog } from "../modules/audit/auditLog.model";
+import { Notification } from "../modules/notifications/notification.model";
+import { Submission } from "../modules/submissions/submission.model";
+import { Template } from "../modules/templates/template.model";
+import { User } from "../modules/users/user.model";
 
 let mongoServer: MongoMemoryServer;
 
