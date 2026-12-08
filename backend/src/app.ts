@@ -13,7 +13,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: env.corsOrigin,
+    origin: env.corsOrigin === "*" ? true : env.corsOrigin,
     credentials: true,
   })
 );

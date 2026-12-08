@@ -131,4 +131,4 @@ Password for all demo accounts: `DocuFlow123!`
 1. **MongoDB Atlas:** Create a free M0 cluster, whitelist network access, and copy the connection string into `MONGODB_URI`.
 2. **Flask AI Service (Railway / Render):** Deploy `ai-service/` with start command `python app.py` (or `gunicorn app:app`) and env vars `PORT`, `LLM_PROVIDER`, and optional API key.
 3. **Express.js Backend (Railway / Render):** Deploy `backend/` with `npm run build` and `npm start`, setting `MONGODB_URI`, `JWT_SECRET`, `AI_SERVICE_URL` (pointing to your deployed Flask URL), and `CORS_ORIGIN` (pointing to your Vercel URL).
-4. **Next.js Frontend (Vercel):** Deploy `frontend/` with `NEXT_PUBLIC_API_URL` pointing to your deployed Express.js backend URL.
+4. **Vite + React Frontend (Vercel):** Deploy `frontend/` with `VITE_API_URL` pointing to your deployed Express.js backend URL.
