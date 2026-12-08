@@ -82,7 +82,9 @@ const validateResponseSchema = z.object({
 });
 
 const getAiBaseUrl = (): string => {
-  return (process.env.AI_SERVICE_URL || "http://localhost:5001").replace(/\/$/, "");
+  return (process.env.AI_SERVICE_URL || "http://localhost:5001")
+    .trim()
+    .replace(/\/$/, "");
 };
 
 async function postJsonWithTimeout<T>(

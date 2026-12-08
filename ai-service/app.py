@@ -12,6 +12,7 @@ app = Flask(__name__)
 CORS(app)
 
 
+@app.get("/")
 @app.get("/health")
 def health():
     return (
